@@ -1,0 +1,318 @@
+{
+  "name": "owc Skin Remake",
+  "author": "R1gel",
+  "images": {
+    "hitcircleoverlay": {
+      "file": "hitcircleoverlay@2x.png",
+      "scale": 2
+    },
+    "approachcircle": {
+      "file": "approachcircle@2x.png",
+      "scale": 2
+    },
+    "sliderb0": {
+      "file": "sliderb0@2x.png",
+      "scale": 2
+    },
+    "sliderfollowcircle": {
+      "file": "sliderfollowcircle@2x.png",
+      "scale": 2
+    },
+    "reversearrow": {
+      "file": "reversearrow@2x.png",
+      "scale": 2
+    },
+    "default-0": {
+      "file": "default-0@2x.png",
+      "scale": 2
+    },
+    "default-1": {
+      "file": "default-1@2x.png",
+      "scale": 2
+    },
+    "default-2": {
+      "file": "default-2@2x.png",
+      "scale": 2
+    },
+    "default-3": {
+      "file": "default-3@2x.png",
+      "scale": 2
+    },
+    "default-4": {
+      "file": "default-4@2x.png",
+      "scale": 2
+    },
+    "default-5": {
+      "file": "default-5@2x.png",
+      "scale": 2
+    },
+    "default-6": {
+      "file": "default-6@2x.png",
+      "scale": 2
+    },
+    "default-7": {
+      "file": "default-7@2x.png",
+      "scale": 2
+    },
+    "default-8": {
+      "file": "default-8@2x.png",
+      "scale": 2
+    },
+    "default-9": {
+      "file": "default-9@2x.png",
+      "scale": 2
+    },
+    "followpoint": {
+      "frames": [
+        {
+          "blank": true,
+          "scale": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "blank": true,
+          "scale": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "blank": true,
+          "scale": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "file": "followpoint-3@2x.png",
+          "scale": 2
+        },
+        {
+          "file": "followpoint-4@2x.png",
+          "scale": 2
+        },
+        {
+          "file": "followpoint-5@2x.png",
+          "scale": 2
+        },
+        {
+          "file": "followpoint-6@2x.png",
+          "scale": 2
+        },
+        {
+          "file": "followpoint-7@2x.png",
+          "scale": 2
+        }
+      ]
+    },
+    "hit0": {
+      "frames": [
+        {
+          "file": "hit0-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "hit50": {
+      "frames": [
+        {
+          "file": "hit50-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "hit100": {
+      "frames": [
+        {
+          "file": "hit100-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "hit100k": {
+      "frames": [
+        {
+          "file": "hit100k-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "hit300": {
+      "frames": [
+        {
+          "file": "hit300-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "hit300g": {
+      "frames": [
+        {
+          "file": "hit300g-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "hit300k": {
+      "frames": [
+        {
+          "file": "hit300k-0.png",
+          "scale": 1
+        }
+      ]
+    },
+    "score-0": {
+      "file": "score-0@2x.png",
+      "scale": 2
+    },
+    "score-1": {
+      "file": "score-1@2x.png",
+      "scale": 2
+    },
+    "score-2": {
+      "file": "score-2@2x.png",
+      "scale": 2
+    },
+    "score-3": {
+      "file": "score-3@2x.png",
+      "scale": 2
+    },
+    "score-4": {
+      "file": "score-4@2x.png",
+      "scale": 2
+    },
+    "score-5": {
+      "file": "score-5@2x.png",
+      "scale": 2
+    },
+    "score-6": {
+      "file": "score-6@2x.png",
+      "scale": 2
+    },
+    "score-7": {
+      "file": "score-7@2x.png",
+      "scale": 2
+    },
+    "score-8": {
+      "file": "score-8@2x.png",
+      "scale": 2
+    },
+    "score-9": {
+      "file": "score-9@2x.png",
+      "scale": 2
+    },
+    "score-comma": {
+      "file": "score-comma@2x.png",
+      "scale": 2
+    },
+    "score-dot": {
+      "file": "score-dot@2x.png",
+      "scale": 2
+    },
+    "score-percent": {
+      "blank": true,
+      "scale": 2,
+      "width": 2200,
+      "height": 100
+    },
+    "score-x": {
+      "file": "score-x@2x.png",
+      "scale": 2
+    },
+    "scorebar-bg": {
+      "blank": true,
+      "scale": 1,
+      "width": 1,
+      "height": 1
+    },
+    "scorebar-colour": {
+      "file": "scorebar-colour.png",
+      "scale": 1
+    },
+    "inputoverlay-background": {
+      "file": "inputoverlay-background@2x.png",
+      "scale": 2
+    },
+    "inputoverlay-key": {
+      "file": "inputoverlay-key@2x.png",
+      "scale": 2
+    },
+    "spinner-approachcircle": {
+      "file": "spinner-approachcircle@2x.png",
+      "scale": 2
+    },
+    "spinner-glow": {
+      "blank": true,
+      "scale": 1,
+      "width": 852,
+      "height": 852
+    },
+    "spinner-bottom": {
+      "blank": true,
+      "scale": 1,
+      "width": 667,
+      "height": 667
+    },
+    "spinner-top": {
+      "blank": true,
+      "scale": 1,
+      "width": 667,
+      "height": 667
+    },
+    "spinner-middle": {
+      "file": "spinner-middle@2x.png",
+      "scale": 2
+    },
+    "spinner-middle2": {
+      "file": "spinner-middle2@2x.png",
+      "scale": 2
+    },
+    "spinner-spin": {
+      "file": "spinner-spin@2x.png",
+      "scale": 2
+    },
+    "spinner-clear": {
+      "file": "spinner-clear@2x.png",
+      "scale": 2
+    },
+    "cursor": {
+      "file": "cursor@2x.png",
+      "scale": 2
+    },
+    "cursortrail": {
+      "file": "cursortrail.png",
+      "scale": 1
+    }
+  },
+  "sounds": [
+    "normal-hitnormal",
+    "normal-hitwhistle",
+    "normal-hitfinish",
+    "normal-hitclap",
+    "normal-slidertick",
+    "soft-hitnormal",
+    "soft-hitwhistle",
+    "soft-hitfinish",
+    "soft-hitclap",
+    "soft-slidertick",
+    "drum-hitnormal",
+    "drum-hitwhistle",
+    "drum-hitfinish",
+    "drum-hitclap",
+    "drum-slidertick",
+    "combobreak"
+  ],
+  "hitCircleOverlap": 170.0,
+  "scoreOverlap": 0.0,
+  "comboOverlap": 0.0,
+  "allowSliderBallTint": false,
+  "cursorExpand": true,
+  "cursorTrailLong": true,
+  "inputOverlayText": [
+    0,
+    0,
+    0
+  ],
+  "particles": [
+    300
+  ]
+}

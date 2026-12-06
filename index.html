@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script src="scripts/keygate.js"></script>
+
+  <meta charset="utf-8" />
+  <script src="scripts/i18n.js"></script>
+  <title>WebOsu 3.0!</title>
+  <meta name="description"
+    content="Play WebOsu – A browser-based rhythm game inspired by osu!std. Experience fast-paced gameplay with an extensive beatmap library. No downloads, play free online now!">
+  <link rel="canonical" href="https://autumnsonsweet.github.io/webosu-3/" />
+  <link rel="stylesheet" href="style/picnic.min.css" />
+  <link rel="stylesheet" type="text/css" href="style/main.css" />
+  <!-- <link href="//fonts.googleapis.com/css?family=Exo+2:400,600italic" rel="stylesheet" type="text/css"> -->
+  <link rel="stylesheet" type="text/css" href="style/font.css" />
+  <link rel="icon" href="favicon.png" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="scripts/config.js"></script>
+  <script src="scripts/perfreport.js"></script>
+  <script src="scripts/launchgame.js"></script>
+  <script src="scripts/downloader.js"></script>
+  <script src="scripts/oszcache.js"></script>
+  <script src="scripts/addbeatmaplist.js"></script>
+  <script src="scripts/settings.js"></script>
+  <script src="scripts/jsloader.js"></script>
+  <script src="scripts/lib/localforage.min.js"></script>
+  <script src="scripts/settingspanel.js" defer></script>
+  <script src="scripts/modspanel.js" defer></script>
+</head>
+
+<body>
+  <div class="game-area" id="game-area" hidden></div>
+
+  <div class="pause-menu" id="pause-menu" hidden>
+    <div class="paused-title">paused</div>
+    <div class="button-list">
+      <div class="pausebutton continue" id="pausebtn-continue">
+        <div class="inner">Continue</div>
+      </div>
+      <div class="pausebutton retry" id="pausebtn-retry">
+        <div class="inner">Retry</div>
+      </div>
+      <div class="pausebutton quit" id="pausebtn-quit">
+        <div class="inner">Quit</div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="main-nav">
+    <nav class="topbar">
+      <a href="index.html" class="brand">WebOsu 3.0!</a>
+
+      <div class="topbar-links">
+        <a aria-current="page" href="index.html">Home</a>
+        <a href="latest.html">Latest</a>
+        <a href="popular.html">Popular</a>
+        <a href="genres.html">Genres</a>
+        <a href="favourites.html">Favourites</a>
+        <a href="history.html">History</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+
+      <div class="nav-search topbar-search">
+        <form action="search.html">
+          <input type="text" name="q" placeholder="Beatmap name or Set ID" />
+          <input type="image" class="search-button" src="research.svg" />
+        </form>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="pseudo button mods-button">Mods<span class="mods-summary" translate="no" hidden></span></button>
+        <a href="settings.html" class="pseudo button">Settings</a>
+        <a onclick="document.documentElement.requestFullscreen();" class="pseudo button">Fullscreen</a>
+      </div>
+    </nav>
+  </nav>
+
+  <div class="main-page" id="main-page">
+    <div class="column left">
+    </div>
+    <div class="main-content column">
+
+      <div class="index-area">
+        <div class="section-head">
+          <h2>Random Beatmaps</h2>
+          <a onclick="genRandomList()" class="more" style="cursor:pointer;">Shuffle ⟳</a>
+        </div>
+        <hr />
+        <div class="beatmap-list" id="beatmap-list-random">
+          <!-- to be filled in script -->
+        </div>
+      </div>
+      <div class="index-area">
+        <div class="section-head">
+          <h2>Latest Beatmaps</h2>
+          <a href="latest.html" class="more">View more →</a>
+        </div>
+        <hr />
+        <div class="beatmap-list" id="beatmap-list-new">
+          <!-- to be filled in script -->
+        </div>
+      </div>
+      <div class="index-area">
+        <div class="section-head">
+          <h2>Popular Beatmaps</h2>
+          <a href="popular.html" class="more">View more →</a>
+        </div>
+        <hr />
+        <div class="beatmap-list" id="beatmap-list-hot">
+          <!-- to be filled in script -->
+        </div>
+      </div>
+
+      <div class="index-area">
+        <div class="section-head">
+          <h2>Favourited Beatmaps</h2>
+          <a href="favourites.html" class="more">View more →</a>
+        </div>
+        <hr />
+        <div class="beatmap-list" id="beatmap-list-liked">
+          <!-- to be filled in script -->
+        </div>
+      </div>
+      <footer id="footer"></footer>
+      <script>
+        fetch("footer.html", { cache: "no-cache" })
+          .then(response => response.text())
+          .then(content => {
+            document.getElementById("footer").innerHTML = content;
+          });
+      </script>
+
+    </div>
+    <div class="column right">
+    </div>
+
+    <div class="statuslines" id="statuslines">
+      <div class="progress" id="script-progress">
+        Scripts
+        <div class="lds-dual-ring"></div>
+      </div>
+      <div class="progress" id="skin-progress">
+        Skin
+        <div class="lds-dual-ring"></div>
+      </div>
+      <div class="progress" id="sound-progress">
+        Hitsounds
+        <div class="lds-dual-ring"></div>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    // recently played (section exists only on some pages; guard the lookup
+    // so a missing element can't throw inside the async callback)
+    if (window.localforage) {
+      let listhistory = document.getElementById("beatmap-list-history");
+      if (listhistory) {
+        localforage.getItem("playhistory1000", function (err, item) {
+          if (err) {
+            listhistory.innerText = "Could not fetch play history.";
+            return;
+          }
+          if (item && item.length) {
+            item = item.slice().reverse();
+            let sid = [];
+            for (let i = 0; i < item.length; ++i) {
+              if (item[i].sid)
+                sid.push(item[i].sid);
+            }
+            sid = [...new Set(sid)]; // uniq
+            for (let i = 0; i < 4 && i < sid.length; ++i)
+              addBeatmapSid(sid[i], listhistory)
+          }
+          else {
+            listhistory.innerText = "Play any beatmap to add them here.";
+          }
+        })
+      }
+    }
+    // Cards per section: two rows of four, the most a row holds; on
+    // narrower screens style/main.css shows two full rows of what fits.
+    var HOME_CARDS = 8;
+    // new
+    function stdOnly(t) { return (t.modes & 1) != 0; }
+    addBeatmapKind("latest", document.getElementById("beatmap-list-new"),
+      { limit: 30, filter: stdOnly, maxsize: HOME_CARDS });
+    // random
+    function genRandomList() {
+      // clear list
+      let list = document.getElementById("beatmap-list-random");
+
+      // fill list
+      let randstart = Math.floor(Math.random() * 20000);
+      addBeatmapKind("random", list,
+        { limit: 20, offset: randstart, maxsize: HOME_CARDS, filter: function (t) { while (list.firstChild) list.removeChild(list.firstChild); return (t.modes & 1) != 0; } });
+    }
+    genRandomList();
+    // hot
+    addBeatmapKind("popular", document.getElementById("beatmap-list-hot"),
+      { limit: HOME_CARDS });
+    // liked
+    if (window.localforage) {
+      window.localforage.getItem("likedsidset", function (err, val) {
+        if (err) {
+          document.getElementById("beatmap-list-liked").innerText = "Could not get liked beatmaps.";
+          return;
+        }
+        var liked;
+        if (typeof Set !== "undefined" && val instanceof Set) liked = Array.from(val);
+        else if (Array.isArray(val)) liked = val.slice();
+        else if (val && typeof normalizeLikedList === "function") liked = normalizeLikedList(val);
+        else liked = [];
+        liked = liked.filter(function (x) { return x || x === 0; });
+        if (liked.length) {
+          let listlike = document.getElementById("beatmap-list-liked");
+          // newest first
+          liked = liked.reverse();
+          for (let i = 0; i < liked.length && i < HOME_CARDS; ++i)
+            addBeatmapSid(liked[i], listlike);
+        }
+        else {
+          document.getElementById("beatmap-list-liked").innerText = "Heart any beatmap to add them here.";
+        }
+      });
+    }
+    else {
+      document.getElementById("beatmap-list-liked").innerText = "Favourites need local storage support.";
+    }
+  </script>
+</body>
+
+</html>
+
+<!-- attribution -->
+<!-- play icon made by https://www.flaticon.com/authors/those-icons -->
+<!-- search icon made by https://www.flaticon.com/authors/good-ware -->

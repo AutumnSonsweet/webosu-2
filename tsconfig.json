@@ -1,0 +1,20 @@
+{
+  // Type checking for the game scripts: `npx -p typescript@5.9.3 tsc -p .`
+  // (CI runs it). Plain JS stays plain JS: only files that start with
+  // `// @ts-check` are checked, strictly; types/globals.d.ts declares what
+  // the classic scripts share through `window`.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": [],
+    "skipLibCheck": true
+  },
+  "include": ["scripts/**/*.js", "types/*.d.ts"],
+  "exclude": ["scripts/lib/**"]
+}

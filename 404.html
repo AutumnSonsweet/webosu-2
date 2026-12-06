@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <script src="scripts/i18n.js"></script>
+    <title>404 - Page Not Found</title>
+    <link rel="stylesheet" href="style/picnic.min.css" />
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <!-- <link href="//fonts.googleapis.com/css?family=Exo+2:400,600italic" rel="stylesheet" type="text/css"> -->
+    <link rel="stylesheet" type="text/css" href="style/font.css" />
+    <link rel="icon" href="favicon.png" />
+
+    <meta name="viewport" content="width=device-width">
+    <meta name="description"
+    content="Play WebOsu – A browser-based rhythm game inspired by osu!std. Experience fast-paced gameplay with an extensive beatmap library. No downloads, play free online now!">
+
+  <script src="scripts/settingspanel.js" defer></script>
+  <script src="scripts/modspanel.js" defer></script>
+</head>
+
+<body>
+    <nav id="main-nav">
+      <nav class="topbar">
+        <a href="index.html" class="brand">WebOsu 3.0!</a>
+
+        <div class="topbar-links">
+          <a href="index.html">Home</a>
+          <a href="latest.html">Latest</a>
+          <a href="popular.html">Popular</a>
+          <a href="genres.html">Genres</a>
+          <a href="favourites.html">Favourites</a>
+          <a href="history.html">History</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+
+        <div class="nav-search topbar-search">
+          <form action="search.html">
+            <input type="text" name="q" placeholder="Beatmap name or Set ID" />
+            <input type="image" class="search-button" src="research.svg" />
+          </form>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="pseudo button mods-button">Mods<span class="mods-summary" translate="no" hidden></span></button>
+          <a href="settings.html" class="pseudo button">Settings</a>
+          <a onclick="document.documentElement.requestFullscreen();" class="pseudo button">Fullscreen</a>
+        </div>
+      </nav>
+    </nav>
+
+    <div class="main-page" id="main-page">
+        <div class="main-content">
+            <div class="empty-state not-found">
+                <strong translate="no">404</strong>
+                <p>The page you are looking for was not found.</p>
+                <a href="index.html">Back to home</a>
+            </div>
+        </div>
+    </div>
+    <footer id="footer"></footer>
+    <script>
+        fetch("footer.html", { cache: "no-cache" })
+            .then(response => response.text())
+            .then(content => {
+                document.getElementById("footer").innerHTML = content;
+            });
+    </script>
+</body>
+
+</html>

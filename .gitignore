@@ -1,0 +1,8 @@
+_site/
+*.swp
+env.sh
+defaultskin
+lazerskin
+# the test map's song: copyrighted, kept out of the repository (the
+# tests that play it skip without it; see README)
+tests/fixtures/map1/audio.mp3
