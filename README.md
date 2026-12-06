@@ -11,16 +11,15 @@ WebOsu 3 continues [WebOsu-2](https://github.com/WebOsu-2/webosu-2.github.io), w
 ## What WebOsu 3 adds
 
 - **Interface in English or Simplified Chinese.** It follows the browser language by default; you can change it under Settings > Display.
-- **Compact beatmap cards**, four to a row on a laptop screen (each home page section fills two rows), with the status, difficulties, length and badges on the card and the download progress along its bottom edge.
+- **A redesigned interface.** A slim top bar; beatmap cards four to a row on a laptop screen (each home page section fills two rows), with the status, difficulties, length and badges on the card and the download progress along its bottom edge; sliders and checkboxes in osu!stable's style.
 - **Downloaded beatmaps are kept in the browser** (up to 256 MB by default, Settings > Beatmaps), so a map opens again without downloading, and its card says Cached. When the space runs out, the maps played longest ago make room.
-- **Settings open over the current page.** You no longer have to leave the beatmap list to change a setting. The sections are listed at the side, with a search box.
+- **Settings without leaving the page.** The Settings link opens them over the page you are on; close them (or press Esc) and you are back where you were in the beatmap list. The sections are listed at the side, with a search box.
 - **Input**
   - Hit keys are read before browser extensions can take them.
   - Space skips the intro and resumes from the pause menu.
   - Optional high precision mouse: pointer lock with raw movement and a sensitivity setting, like osu!'s raw input.
   - Touch screens, as in osu!droid: aim with one hand in the playfield, sliding or tapping the objects, and tap with the other in the strip beside the playfield, which hits at the cursor without moving it. Two fingers there alternate the two buttons for streams. Each finger releases only its own button, and a finger keeps the role it landed with. Choose the side or turn the strip off under Settings > Input (with it off, every finger hits where it lands). The strip needs room beside the playfield, so hold a phone sideways. To pause, hold the pause button at the edge of the screen (on the side away from the strip) for half a second, until its ring fills; a tap or a finger sliding over it does not pause.
 - **Mods screen.** Open it with Mods in the navigation bar or with F1. The mods are grouped by kind in osu!lazer's colours; beside them, sliders set a speed multiplier (0.5x to 2x) and circle size, approach rate, overall difficulty and HP drain values that replace the beatmap's. Approach rate and overall difficulty scale with the speed, or stay as set when locked. The screen shows the values the map plays at and the score multiplier. Hold Alt while dragging a slider (or with the arrow keys) for steps of 0.01, as in McOsu. The screen shrinks to fit the window instead of scrolling.
-- **Skins.** Besides WebOsu's own skin you can choose OWC Skin Remake (Settings > Skin). A skin is drawn as osu!stable draws it: its hit circles, sliders, cursor and long cursor trail, judgements (one per slider, with geki and katu at combo ends), spinner, animated follow points, HUD (score, accuracy, combo, HP bar, song-progress pie) and input overlay, plus its hitsounds.
 - **Downloads** show their progress on the card and in a small box at the bottom left, which hides again once loading and downloads are done.
 - **Sound.** Slider ticks and slider ends are timed on the music clock, so they stay on the beat when frames drop.
 - **Display**
