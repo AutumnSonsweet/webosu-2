@@ -1,0 +1,1 @@
+export default function t(t){this.hitObject=t}t.lerp=function(t,e,n){return t*(1-n)+e*n};

@@ -1,0 +1,1 @@
+!function(){var n={handler:null};function e(e){n.handler&&n.handler(e)}window.addEventListener("keydown",e,!0),window.addEventListener("keyup",e,!0),window.hitKeyGate=n}();
